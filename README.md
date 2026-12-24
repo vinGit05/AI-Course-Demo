@@ -9,6 +9,8 @@ AI-Course-Demo/
 ├── qwen.py         the shared connection to Qwen
 ├── check.py        tests the connection
 ├── chat.py         a simple terminal chat
+├── web.py          a chat page in your browser
+├── web.html        the page web.py shows
 ├── claude-qwen     optional: runs Claude Code on Qwen
 └── pyproject.toml  the Python packages needed
 ```
@@ -115,6 +117,16 @@ uv run chat.py
 
 `check.py` should end with `Demo app: ready`. In the chat, type `exit` to stop. Step 5 above (your own code) works the same on Windows.
 
+## Chat in your browser
+
+This works the same on Windows, Mac and Linux:
+
+```
+uv run web.py
+```
+
+Your browser opens `http://localhost:8000`. Keep the terminal window open while you chat, and press Ctrl+C to stop. The page works only on your own computer, and your key stays in `.env`.
+
 ## If something goes wrong
 
 | What you see | What to do |
@@ -123,6 +135,7 @@ uv run chat.py
 | `404` or `Not Found` | Check that `QWEN_BASE_URL` includes the path, such as `/api1`, and not `/chat/completions`. |
 | Timeout or connection refused | The server may be off, or your network may be blocking it. |
 | `Upstream failure` | The gateway may not support `stream=True`. Leave it out. |
+| `Cannot use port 8000` | Close the other `web.py` window, or pick another port: `PORT=8001 uv run web.py` on Mac or Linux, or `$env:PORT=8001; uv run web.py` on Windows. |
 | You changed `.env` but the direct call uses the old value | Load your settings again: `set -a; source .env; set +a` on Mac or Linux, or the `Get-Content .env` line on Windows. |
 | `cd: no such file or directory` or `Cannot find path` | Run `git clone` first, or you may already be inside the folder. Check with `pwd`. |
 | `winget`, `git` or `uv` is not recognized | Close and reopen PowerShell. If it still fails, install from [git-scm.com](https://git-scm.com/downloads/win) or the [uv site](https://docs.astral.sh/uv/getting-started/installation/). |
