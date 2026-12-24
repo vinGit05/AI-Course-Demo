@@ -58,7 +58,7 @@ export default function App() {
 
       <main>
         <section className="intro">
-          <h1>How can we help with your order?</h1>
+          <h1>Hello! What can we help you with today?</h1>
           <p>
             Pick a common question or send a message. The shop, orders and
             answers here are all fictional.
