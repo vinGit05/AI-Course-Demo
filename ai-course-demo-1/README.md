@@ -1,5 +1,7 @@
 # Sahaay: customer-support demo
 
+Live site: https://sahaay-demo.vercel.app
+
 A small practice website made with React and Vite. The shop, orders and answers
 are fictional. Replies are pre-written and chosen by matching words, so there is
 no AI or login. The FAQ cards come from a Supabase table that visitors can only
